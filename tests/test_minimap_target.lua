@@ -67,7 +67,7 @@ local fakeCategory = { GetID = function() return 271 end }
 Settings = {
     VarType = {Boolean = "boolean"},
     RegisterVerticalLayoutCategory = function(name)
-        assert(name == "Minimap Target")
+        assert(name == "Target Beacon")
         return fakeCategory
     end,
     RegisterProxySetting = function(category, variable, variableType, name, defaultValue, getter, setter)
@@ -100,6 +100,7 @@ print = function(message) messages[#messages + 1] = message end
 assert(loadfile("CWMinimapTarget/Main.lua"))("CWMinimapTarget", addon)
 Fire("ADDON_LOADED", "CWMinimapTarget")
 assert(CWMinimapTargetSettings.enabled == true)
+assert(SLASH_CWMINIMAPTARGET3 == "/targetbeacon", "new display-name alias")
 assert(categoryAdded and checkboxCreated and getPreference(), "native settings page and checked default")
 Fire("PLAYER_ENTERING_WORLD")
 assert(filters[3].active == true)
@@ -138,6 +139,7 @@ RunTimers()
 assert(filters[3].active and #timerQueue == 0)
 command("status")
 assert(messages[#messages]:find("client tracking: on", 1, true))
+assert(messages[#messages]:find("Target Beacon:", 1, true), "updated chat prefix")
 C_Minimap = emptyApi
 Fire("PLAYER_ENTERING_WORLD")
 RunTimers()

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2-dev
+- Rename the addon display name, options category and chat prefix to Target Beacon.
+- Add /targetbeacon as an additional slash command alias.
+- Provide a versioned, install-ready ZIP without the GitHub source wrapper.
+- Preserve the existing internal addon folder and per-character saved preferences.
+
 ## 0.1.1-dev
 - Added a native AddOns settings page with an immediate, per-character tracking toggle.
 - Added /mtarget options and /cwtarget options to open the page.

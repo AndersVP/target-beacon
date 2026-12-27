@@ -7,7 +7,7 @@ local requestGeneration = 0
 local warned = false
 
 local function PrintMessage(message)
-    print("|cffffd36bMinimap Target:|r " .. message)
+    print("|cffffd36bTarget Beacon:|r " .. message)
 end
 
 local function GetTrackingEnum()
@@ -123,6 +123,7 @@ eventFrame:SetScript("OnEvent", function(self, event, loadedAddonName)
         end
         SLASH_CWMINIMAPTARGET1 = "/cwtarget"
         SLASH_CWMINIMAPTARGET2 = "/mtarget"
+        SLASH_CWMINIMAPTARGET3 = "/targetbeacon"
         SlashCmdList.CWMINIMAPTARGET = HandleCommand
 
         -- A missing or incompatible Settings API must not disable tracking.

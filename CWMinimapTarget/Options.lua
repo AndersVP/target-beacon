@@ -18,7 +18,7 @@ function addon.RegisterOptions(settingsAPI, getEnabled, setEnabled)
         return false
     end
 
-    local newCategory = settingsAPI.RegisterVerticalLayoutCategory("Minimap Target")
+    local newCategory = settingsAPI.RegisterVerticalLayoutCategory("Target Beacon")
     local setting = settingsAPI.RegisterProxySetting(
         newCategory,
         settingVariable,
