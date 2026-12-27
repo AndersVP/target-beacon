@@ -5,8 +5,8 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
-ADDON = ROOT / "CWMinimapTarget"
-TOC = ADDON / "CWMinimapTarget.toc"
+ADDON = ROOT / "TargetBeacon"
+TOC = ADDON / "TargetBeacon.toc"
 
 
 def build_package(output_dir: Path) -> Path:

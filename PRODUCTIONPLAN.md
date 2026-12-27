@@ -1,6 +1,6 @@
 # Production Plan — Target Beacon
 
-Version: 0.1.2-dev
+Version: 0.1.3-dev
 
 ## M0 — feasibility and first playable
 - [x] Research native Forever minimap API and Target filter.
@@ -20,12 +20,19 @@ Version: 0.1.2-dev
 
 ## M2 — naming and installation packaging
 - [x] Rename the display title, Settings category and chat prefix to Target Beacon.
-- [x] Preserve internal folder and saved settings; retain existing slash aliases.
+- [x] 0.1.2-dev preserved internal folder and saved settings; retained existing slash aliases.
 - [x] Add a reproducible versioned install ZIP script.
 - [x] Local Lua 5.4 fixtures passed; install ZIP contents and CRC verified.
 - [ ] Verify the renamed display title in the live client.
 
-## M3 — live acceptance gates
+## M3 — installation identity
+- [x] Rename runtime folder and TOC to TargetBeacon.
+- [x] Update internal settings and command IDs, packaging path and GitHub URL.
+- [x] Document safe upgrade and import of a copied legacy per-character settings file.
+- [x] Local Lua fixtures cover fresh settings, migration, existing preference precedence, and event initialization; ZIP contents and CRC passed.
+- [ ] Verify manual saved-variable migration in the live client.
+
+## M4 — live acceptance gates
 - [ ] Start WoW with interface 16001 addon installed; no Lua errors.
 - [ ] Target a nearby NPC, hostile creature, and player where supported; confirm native target marker.
 - [ ] Clear target; verify marker disappears.

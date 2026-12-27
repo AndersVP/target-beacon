@@ -44,3 +44,21 @@ function addon.ApplyTargetTracking(minimapAPI, trackingEnum, enabled)
 
     return true
 end
+
+-- Prefer a valid new preference, then a valid legacy setting from a copied
+-- SavedVariables file. A fresh install defaults to enabled.
+function addon.ResolveSettings(currentSettings, legacySettings)
+    if type(currentSettings) ~= "table" then
+        currentSettings = {}
+    end
+
+    if type(currentSettings.enabled) ~= "boolean" then
+        if type(legacySettings) == "table" and type(legacySettings.enabled) == "boolean" then
+            currentSettings.enabled = legacySettings.enabled
+        else
+            currentSettings.enabled = true
+        end
+    end
+
+    return currentSettings
+end

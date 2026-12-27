@@ -1,6 +1,12 @@
--- Run from repository root with: lua tests/test_minimap_target.lua
+-- Run from repository root with: lua tests/test_target_beacon.lua
 local addon = {}
-assert(loadfile("CWMinimapTarget/Core.lua"))("CWMinimapTarget", addon)
+assert(loadfile("TargetBeacon/Core.lua"))("TargetBeacon", addon)
+
+assert(addon.ResolveSettings(nil, nil).enabled == true, "fresh defaults")
+assert(addon.ResolveSettings(nil, {enabled = false}).enabled == false, "legacy disabled preserved")
+assert(addon.ResolveSettings({enabled = true}, {enabled = false}).enabled == true, "new preference wins")
+assert(addon.ResolveSettings({enabled = "invalid"}, {enabled = false}).enabled == false, "fallback to valid legacy")
+assert(addon.ResolveSettings({enabled = false}, {enabled = true}).enabled == false, "new disabled preference wins")
 
 local function MakeApi(filters)
     local calls = {}
@@ -59,7 +65,8 @@ C_Timer = {After = function(seconds, callback) timerQueue[#timerQueue + 1] = cal
 Enum = {MinimapTrackingFilter = trackingEnum}
 C_Minimap = api
 SlashCmdList = {}
-CWMinimapTargetSettings = nil
+TargetBeaconSettings = nil
+CWMinimapTargetSettings = {enabled = false} -- Simulate a copied legacy save file.
 -- Native vertical Settings API fixture; proxy reads/writes the same persisted preference.
 local categoryAdded, checkboxCreated, refreshCount, openedID = false, false, 0, nil
 local getPreference, setPreference
@@ -71,7 +78,7 @@ Settings = {
         return fakeCategory
     end,
     RegisterProxySetting = function(category, variable, variableType, name, defaultValue, getter, setter)
-        assert(category == fakeCategory and variable == "CWMinimapTarget_ShowTarget")
+        assert(category == fakeCategory and variable == "TargetBeacon_ShowTarget")
         assert(variableType == "boolean" and defaultValue == true)
         getPreference, setPreference = getter, setter
         return {name = name}
@@ -87,29 +94,33 @@ Settings = {
         categoryAdded = true
     end,
     NotifyUpdate = function(variable)
-        assert(variable == "CWMinimapTarget_ShowTarget")
+        assert(variable == "TargetBeacon_ShowTarget")
         refreshCount = refreshCount + 1
     end,
     OpenToCategory = function(id) openedID = id end,
 }
-assert(loadfile("CWMinimapTarget/Options.lua"))("CWMinimapTarget", addon)
+assert(loadfile("TargetBeacon/Options.lua"))("TargetBeacon", addon)
 assert(not addon.RegisterOptions({}, function() end, function() end), "missing settings API")
 local messages = {}
 local originalPrint = print
 print = function(message) messages[#messages + 1] = message end
-assert(loadfile("CWMinimapTarget/Main.lua"))("CWMinimapTarget", addon)
-Fire("ADDON_LOADED", "CWMinimapTarget")
-assert(CWMinimapTargetSettings.enabled == true)
-assert(SLASH_CWMINIMAPTARGET3 == "/targetbeacon", "new display-name alias")
-assert(categoryAdded and checkboxCreated and getPreference(), "native settings page and checked default")
+assert(loadfile("TargetBeacon/Main.lua"))("TargetBeacon", addon)
+Fire("ADDON_LOADED", "TargetBeacon")
+assert(TargetBeaconSettings.enabled == false, "legacy disabled preference migrated")
+assert(CWMinimapTargetSettings == nil, "legacy global cleared after migration")
+assert(SLASH_TARGETBEACON1 == "/targetbeacon", "new display-name alias")
+assert(categoryAdded and checkboxCreated and not getPreference(), "native settings reflects migrated preference")
 Fire("PLAYER_ENTERING_WORLD")
+assert(filters[3].active == false, "migrated off preference applied")
+local command = SlashCmdList.TARGETBEACON
+assert(SLASH_TARGETBEACON2 == "/mtarget" and SLASH_TARGETBEACON3 == "/cwtarget")
+command("on")
 assert(filters[3].active == true)
-local command = SlashCmdList.CWMINIMAPTARGET
 command("off")
-assert(CWMinimapTargetSettings.enabled == false and filters[3].active == false)
-assert(not getPreference() and refreshCount == 1, "slash change updates checkbox")
+assert(TargetBeaconSettings.enabled == false and filters[3].active == false)
+assert(not getPreference() and refreshCount == 2, "slash change updates checkbox")
 setPreference(true)
-assert(getPreference() and filters[3].active and CWMinimapTargetSettings.enabled, "checkbox enables target")
+assert(getPreference() and filters[3].active and TargetBeaconSettings.enabled, "checkbox enables target")
 setPreference(false)
 assert(not getPreference() and not filters[3].active, "checkbox disables target")
 command("options")
@@ -124,12 +135,12 @@ Fire("PLAYER_ENTERING_WORLD")
 assert(filters[3].active == false, "saved off preference reapplied")
 combat = true
 command("on")
-assert(CWMinimapTargetSettings.enabled and not filters[3].active, "combat deferral")
+assert(TargetBeaconSettings.enabled and not filters[3].active, "combat deferral")
 combat = false
 Fire("PLAYER_REGEN_ENABLED")
 assert(filters[3].active, "combat deferred write")
 command("toggle")
-assert(not filters[3].active and not CWMinimapTargetSettings.enabled)
+assert(not filters[3].active and not TargetBeaconSettings.enabled)
 
 C_Minimap = emptyApi
 command("on")
@@ -147,4 +158,4 @@ assert(#timerQueue == 0, "missing filter does not poll indefinitely")
 assert(messages[#messages]:find("not available", 1, true))
 
 print = originalPrint
-print("PASS: core, event adapter and native settings fixtures")
+print("PASS: core, legacy migration, event adapter and native settings fixtures")

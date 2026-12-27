@@ -2,10 +2,10 @@
 ## Title: Target Beacon
 ## Notes: Show your selected target on the minimap. Configure in Settings > AddOns.
 ## Author: Chuckle Warriors
-## Version: 0.1.2-dev
+## Version: 0.1.3-dev
 ## IconTexture: Interface\Icons\Ability_Tracking
-## X-Website: https://github.com/AndersVP/minimap-target
-## SavedVariablesPerCharacter: CWMinimapTargetSettings
+## X-Website: https://github.com/AndersVP/target-beacon
+## SavedVariablesPerCharacter: TargetBeaconSettings, CWMinimapTargetSettings
 
 Core.lua
 Options.lua

@@ -1,7 +1,7 @@
 -- Register a native Settings > AddOns page backed by the same preference as slash commands.
 local addonName, addon = ...
 local category
-local settingVariable = "CWMinimapTarget_ShowTarget"
+local settingVariable = "TargetBeacon_ShowTarget"
 
 function addon.RegisterOptions(settingsAPI, getEnabled, setEnabled)
     if category then

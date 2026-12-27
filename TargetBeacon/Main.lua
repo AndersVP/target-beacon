@@ -105,7 +105,7 @@ local function HandleCommand(message)
             PrintMessage("Settings page unavailable. Use /cwtarget on or off.")
         end
     else
-        PrintMessage("Commands: /cwtarget on | off | toggle | status | options")
+        PrintMessage("Commands: /targetbeacon on | off | toggle | status | options")
     end
 end
 
@@ -114,17 +114,16 @@ eventFrame:RegisterEvent("PLAYER_ENTERING_WORLD")
 eventFrame:RegisterEvent("PLAYER_REGEN_ENABLED")
 eventFrame:SetScript("OnEvent", function(self, event, loadedAddonName)
     if event == "ADDON_LOADED" and loadedAddonName == addonName then
-        if type(CWMinimapTargetSettings) ~= "table" then
-            CWMinimapTargetSettings = {}
-        end
-        settings = CWMinimapTargetSettings
-        if type(settings.enabled) ~= "boolean" then
-            settings.enabled = true
-        end
-        SLASH_CWMINIMAPTARGET1 = "/cwtarget"
-        SLASH_CWMINIMAPTARGET2 = "/mtarget"
-        SLASH_CWMINIMAPTARGET3 = "/targetbeacon"
-        SlashCmdList.CWMINIMAPTARGET = HandleCommand
+        -- WoW loads the saved file for this addon name before ADDON_LOADED.
+        -- If the user copied the old file, import its legacy preference once.
+        TargetBeaconSettings = addon.ResolveSettings(TargetBeaconSettings, CWMinimapTargetSettings)
+        CWMinimapTargetSettings = nil
+        settings = TargetBeaconSettings
+
+        SLASH_TARGETBEACON1 = "/targetbeacon"
+        SLASH_TARGETBEACON2 = "/mtarget"
+        SLASH_TARGETBEACON3 = "/cwtarget"
+        SlashCmdList.TARGETBEACON = HandleCommand
 
         -- A missing or incompatible Settings API must not disable tracking.
         local success, registered = pcall(addon.RegisterOptions, Settings,

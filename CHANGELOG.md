@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.3-dev
+- Rename the installation folder and TOC to TargetBeacon.
+- Update internal setting and slash command identifiers and the GitHub website URL.
+- Retain /cwtarget and /mtarget aliases.
+- Document how to copy an existing per-character settings file and migrate its legacy preference.
+
 ## 0.1.2-dev
 - Rename the addon display name, options category and chat prefix to Target Beacon.
 - Add /targetbeacon as an additional slash command alias.
