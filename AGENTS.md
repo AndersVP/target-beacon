@@ -1,4 +1,4 @@
-# AGENTS.md — Minimap Target
+# AGENTS.md — Target Beacon
 
 ## Mission
 Build a small, standalone WoW Forever quality-of-life addon for showing the player's selected target on the minimap. Keep the scope narrow and let Blizzard determine eligible targets and marker display.
